@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detective Case Files</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- MAIN MENU SCREEN -->
+        <section id="menu-screen" class="screen active">
+            <h1 class="game-title">DETECTIVE BUREAU<br><span class="subtitle">Active Case Files</span></h1>
+            <div class="menu-actions">
+                <button id="start-btn" class="btn btn-primary">Open Cases</button>
+            </div>
+            
+            <div class="scoreboard-container">
+                <h2>Precinct Leaderboard</h2>
+                <table id="scoreboard-table">
+                    <thead>
+                        <tr>
+                            <th>Rank</th>
+                            <th>Detective</th>
+                            <th>Credibility</th>
+                            <th>Time Left</th>
+                            <th>Cases Solved</th>
+                        </tr>
+                    </thead>
+                    <tbody id="scoreboard-body">
+                        <!-- High scores dynamically loaded here -->
+                        <tr>
+                            <td colspan="5" class="empty-msg">No closed cases on record.</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <button id="reset-scores-btn" class="btn btn-danger btn-sm">Clear Records</button>
+            </div>
+        </section>
+
+        <!-- GAMEPLAY SCREEN -->
+        <section id="game-screen" class="screen">
+            <header class="game-header">
+                <div class="header-main">
+                    <h2 id="case-title" class="typewriter-text">Case 01</h2>
+                    <div class="progress-indicator typewriter-text">Case <span id="level-display">1</span> of <span id="total-levels-display">3</span></div>
+                </div>
+                
+                <div class="hud-panel">
+                    <div class="hud-item timer-hud">
+                        <span class="label typewriter-text">Case Clock</span>
+                        <span id="timer-display" class="value font-mono">00:00</span>
+                    </div>
+                    <div class="hud-item">
+                        <span class="label typewriter-text">Credibility</span>
+                        <span id="score-display" class="value font-mono">0</span>
+                    </div>
+                    <div class="hud-item hint-hud">
+                        <button id="hint-btn" class="btn btn-secondary typewriter-text">
+                            Consult Records (<span id="hints-count">0</span>)
+                        </button>
+                    </div>
+                </div>
+            </header>
+
+            <div class="case-brief">
+                <p id="case-description" class="typewriter-text">Loading case details...</p>
+            </div>
+
+            <!-- Hint notification box -->
+            <div id="hint-box" class="hint-box hidden">
+                <p id="hint-text" class="typewriter-text"></p>
+            </div>
+
+            <!-- Toast notification system -->
+            <div id="toast-notification" class="toast hidden typewriter-text"></div>
+
+            <main class="game-board">
+                <!-- Left Column: Draggable Evidence -->
+                <div class="board-column evidence-col">
+                    <h3 class="typewriter-text">Evidence Files</h3>
+                    <div id="clues-container" class="clue-grid">
+                        <!-- Draggable clues dynamically rendered here -->
+                    </div>
+                </div>
+
+                <!-- Right Column: Case Board Pins (Drop targets) -->
+                <div class="board-column pins-col">
+                    <h3 class="typewriter-text">Case Board Pins</h3>
+                    <div id="dropzones-container" class="dropzone-grid">
+                        <!-- Drop targets dynamically rendered here -->
+                    </div>
+                </div>
+            </main>
+        </section>
+
+        <!-- GAME OVER SCREEN -->
+        <section id="game-over-screen" class="screen">
+            <div class="stamp-container">
+                <h1 id="go-heading" class="text-danger stamp-text">CASE CLOSED - FAILED</h1>
+            </div>
+            <p id="go-subtitle" class="summary-text typewriter-text">Insufficient evidence gathered.</p>
+
+            <div class="stats-card typewriter-text">
+                <p>Final Credibility: <strong id="go-score" class="font-mono">0</strong></p>
+                <p>False Accusations: <strong id="go-wrong" class="font-mono">0</strong></p>
+                <p>Cases Solved: <strong id="go-levels" class="font-mono">0</strong></p>
+            </div>
+
+            <form id="go-save-form" class="save-score-form">
+                <input type="text" id="go-player-name" class="typewriter-text" placeholder="Initials (max 3)" maxlength="3" required>
+                <button type="submit" class="btn btn-primary typewriter-text">File Report</button>
+            </form>
+
+            <button id="go-replay-btn" class="btn btn-secondary typewriter-text">Take New Case</button>
+        </section>
+
+        <!-- GAME COMPLETE SCREEN -->
+        <section id="game-complete-screen" class="screen">
+             <div class="stamp-container">
+                <h1 class="text-success stamp-text">CASE SOLVED</h1>
+            </div>
+            <p class="summary-text typewriter-text">Excellent deductive reasoning, Detective.</p>
+
+            <div class="stats-card typewriter-text">
+                <p>Final Credibility: <strong id="gc-score" class="font-mono">0</strong></p>
+                <p>Time Remaining: <strong id="gc-time" class="font-mono">00:00</strong></p>
+            </div>
+
+            <form id="gc-save-form" class="save-score-form">
+                <input type="text" id="gc-player-name" class="typewriter-text" placeholder="Initials (max 3)" maxlength="3" required>
+                <button type="submit" class="btn btn-primary typewriter-text">File Report</button>
+            </form>
+
+            <button id="gc-replay-btn" class="btn btn-secondary typewriter-text">Take New Case</button>
+        </section>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
